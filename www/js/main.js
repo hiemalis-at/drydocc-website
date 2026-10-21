@@ -177,12 +177,18 @@ export class IoCContainer {
     // per crate.
     this.stepSession = new StepSessionViewModel(this.beats, this.scriptBuilder);
     this.stepFactory = new StepAnimationFactory(gsapEnv, this.stepSession, this.viewModel);
-    const wipe = windowEnv.getViewportWidth() < NARROW_VIEWPORT_MAX ? NARROW_WIPE : WIDE_WIPE;
+    const isNarrowViewport = windowEnv.getViewportWidth() < NARROW_VIEWPORT_MAX;
+    this.isNarrowViewport = isNarrowViewport;
+    const wipe = isNarrowViewport ? NARROW_WIPE : WIDE_WIPE;
     this.wipeRandomSource = new SeededRandomSource((seed ^ WIPE_SEED_SALT) >>> 0);
     this.gradientBuilder = new PixelGradientBuilder(this.wipeRandomSource);
     this.heroViewModel = new HeroViewModel({ ...wipe, cells: this.gradientBuilder.build(wipe) });
     this.badgeDockViewModel = new BadgeDockViewModel(this.badges);
-    this.heroFactory = new HeroAnimationFactory(gsapEnv, this.heroViewModel, this.badgeDockViewModel);
+    // The badge stacking pins the harbor only where that harbor roughly
+    // fits a viewport; phones scrub it in while the band scrolls instead.
+    this.heroFactory = new HeroAnimationFactory(gsapEnv, this.heroViewModel, this.badgeDockViewModel, {
+      narrowViewport: isNarrowViewport
+    });
     this.edgeRandomSource = new SeededRandomSource((seed ^ EDGE_SEED_SALT) >>> 0);
     this.edgeBuilder = new PixelEdgeBuilder(this.edgeRandomSource);
     this.pixelEdges = new PixelEdgeCatalog(this.buildPixelEdges());
@@ -212,7 +218,14 @@ export class IoCContainer {
     // Pins first: ScrollTrigger measures later triggers against the
     // spacing the pins add.
     [this.heroPinTrigger] = this.heroFactory.createHeroPin();
-    [this.badgeStackTrigger] = this.heroFactory.createBadgeStack();
+    [this.badgeStackTrigger] = this.heroFactory.createBadgeStack({ narrowViewport: this.isNarrowViewport });
+    // A session can cross the phone breakpoint without reloading (device
+    // emulation, rotating a tablet); the dock scene follows live instead of
+    // keeping the loaded decision, which would pin nothing at the quay and
+    // leave the spacer's room as an empty gap.
+    if (typeof this.windowEnv.onViewportNarrownessChange === 'function') {
+      this.windowEnv.onViewportNarrownessChange((narrow) => this.updateDockScene(narrow));
+    }
     // In-page links to the pinned scenes: back to top lands where the logo
     // text is revealed, down to the dock where the badges begin to stack.
     this.sceneScroll.setScene('hero', () => this.heroPinTrigger && this.heroPinTrigger.end);
@@ -220,13 +233,18 @@ export class IoCContainer {
     this.triggerFactory.createRevealTriggers(this.revealViewModel.buildDescriptors());
     // The background holds still while the hero wipes in and while the
     // badges stack; the pins' scroll ranges are measured at refresh time.
+    // On narrow viewports the badge scene is an unpinned scrub, so only
+    // the hero pin is a pause there.
     this.triggerFactory.createBackgroundParallaxTrigger({
       selector: '[data-dock-parallax]',
       start: 0,
       rate: BACKGROUND_PARALLAX_RATE,
-      pausedRanges: () => [this.heroPinTrigger, this.badgeStackTrigger]
-        .filter(Boolean)
-        .map((pin) => ({ start: pin.start, end: pin.end }))
+      pausedRanges: () => {
+        const pins = this.isNarrowViewport
+          ? [this.heroPinTrigger]
+          : [this.heroPinTrigger, this.badgeStackTrigger];
+        return pins.filter(Boolean).map((pin) => ({ start: pin.start, end: pin.end }));
+      }
     });
     // The parallax moves the background up by less than the page scrolls,
     // so tiles down to the page's height always cover it; refit whenever
@@ -247,6 +265,25 @@ export class IoCContainer {
     this.stepSession.revealAllStatic();
     this.heroViewModel.revealAllStatic();
     this.badgeDockViewModel.revealAllStatic();
+  }
+
+  /**
+   * Rebuilds the dock scene for the other side of the phone breakpoint: the
+   * old trigger is reverted and killed, the new one (pinned harbor or
+   * scrubbing band) is created, the spacer's room is shown only where the
+   * harbor is pinned, and everything is re-measured. No-op when the scene
+   * already matches the viewport.
+   * @param {boolean} narrow
+   */
+  updateDockScene(narrow) {
+    if (narrow === this.isNarrowViewport) {
+      return;
+    }
+    this.isNarrowViewport = narrow;
+    this.heroFactory.disposeBadgeStack();
+    [this.badgeStackTrigger] = this.heroFactory.createBadgeStack({ narrowViewport: narrow });
+    this.windowEnv.setDockSpacerVisible(!narrow);
+    this.triggerFactory.refresh();
   }
 
   /**
@@ -1022,6 +1059,25 @@ function createBrowserWindowEnv() {
     getViewportHeight: () => window.innerHeight,
     getDocumentHeight: () => window.document.documentElement.scrollHeight,
     scrollToY: (top) => window.scrollTo({ top, behavior: 'smooth' }),
+    // The phone breakpoint, mirrored live: Tailwind's `md` is min-width 768,
+    // so narrow is everything below it.
+    onViewportNarrownessChange: (callback) => {
+      const query = window.matchMedia('(max-width: 767.98px)');
+      const deliver = (event) => callback(event.matches);
+      if (typeof query.addEventListener === 'function') {
+        query.addEventListener('change', deliver);
+      } else if (typeof query.addListener === 'function') {
+        query.addListener(deliver);
+      }
+    },
+    // The spacer below the harbor is scroll room for the pinned quay; it
+    // must not show as an empty gap wherever that pin does not exist.
+    setDockSpacerVisible: (visible) => {
+      const spacer = window.document.getElementById('harbor-spacer');
+      if (spacer) {
+        spacer.style.display = visible ? '' : 'none';
+      }
+    },
     // Which page this is: <body data-page="..."> names the legal pages.
     getPageName: () => (window.document.body && window.document.body.dataset.page) || '',
     preferredLanguages: () => [...(window.navigator.languages || [window.navigator.language || ''])],

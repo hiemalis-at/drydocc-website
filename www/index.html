@@ -217,14 +217,19 @@
            away together. -->
       <section id="hero" class="relative h-[100svh] w-full overflow-hidden">
         <div id="hero-frame" data-crate class="absolute left-4 right-4 top-14 bottom-24 md:right-auto md:bottom-auto md:left-1/2 md:-translate-x-1/2 md:top-[4.25rem] md:aspect-[2752/1536] md:w-[min(calc(100vw-4rem),calc((100svh-10.5rem)*1.7917))] overflow-hidden bg-navy border border-line shadow-[0_18px_40px_-28px_rgb(var(--c-ink)/0.55)] dark:shadow-[0_0_0_1px_rgb(var(--c-teal)/0.16),0_18px_40px_-24px_rgb(var(--c-teal)/0.4)]">
+          <!-- The artwork carries its own border, inset ~1% from its edges.
+               Below md the frame is portrait, so object-cover crops the
+               sides past the border but shows the full height - the border
+               would remain as stray strips along the top and bottom. The
+               zoom crops it away on all four sides instead. -->
           <img src="img/logo-broad-light.jpg" srcset="img/logo-broad-light-1376.jpg 1376w, img/logo-broad-light.jpg 2752w"
                sizes="(min-width: 768px) calc(100vw - 4rem), 180vh" width="2752" height="1536" loading="lazy" decoding="async"
                alt="drydocc - Infrastructure as Markdown: Doccap on a container dock"
-               class="absolute inset-0 h-full w-full object-cover object-[8%_50%] md:object-center [image-rendering:pixelated] dark:hidden">
+               class="absolute inset-0 h-full w-full object-cover object-[8%_50%] md:object-center scale-[1.09] md:scale-100 [image-rendering:pixelated] dark:hidden">
           <img src="img/logo-broad-dark.jpg" srcset="img/logo-broad-dark-1376.jpg 1376w, img/logo-broad-dark.jpg 2752w"
                sizes="(min-width: 768px) calc(100vw - 4rem), 180vh" width="2752" height="1536" loading="lazy" decoding="async"
                alt="drydocc - Infrastructure as Markdown: Doccap on a container dock at night"
-               class="absolute inset-0 h-full w-full object-cover object-[8%_50%] md:object-center [image-rendering:pixelated] hidden dark:block">
+               class="absolute inset-0 h-full w-full object-cover object-[8%_50%] md:object-center scale-[1.09] md:scale-100 [image-rendering:pixelated] hidden dark:block">
 
           <!-- The pixel wipe: cells light as the hero's scroll passes their
                threshold; tones step from hard-hat sparks through teal to the
@@ -275,9 +280,6 @@
                     Copy agent prompt
                   </button>
                 </div>
-              </div>
-            </div>
-          </div>
               </div>
             </div>
           </div>
@@ -375,7 +377,10 @@
         </div>
       </section>
     </div><!-- /harbor -->
-    <div id="harbor-spacer" aria-hidden="true" class="h-[80vh]"></div>
+    <!-- Scroll room the wide dock pin scrubs through while the harbor is
+         pinned. Below md the band is not pinned (it scrubs in while it
+         travels), so the spacer would only be an empty gap there. -->
+    <div id="harbor-spacer" aria-hidden="true" class="hidden md:block h-[80vh]"></div>
 
     <!-- THE STORY - one example setup of five boxes, six acts, the lab -->
     <main id="story" class="max-w-6xl mx-auto px-4 py-20 md:py-28 flex flex-col gap-24 md:gap-32">
