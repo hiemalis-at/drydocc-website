@@ -13,9 +13,9 @@
 /**
  * `managed` answers "is this box held to the drydocc baseline?" - unprivileged
  * doccap identity, rootless podman, hardened sshd, tailnet member. It is NOT
- * "is this box part of the story": ha-pi is very much part of the fleet's
- * infrastructure while being permanently exempt from that baseline, and
- * staging-vm reaches the baseline but is thrown away the same afternoon.
+ * "is this box part of the story": ha-pi shares the tailnet with the managed
+ * boxes while drydocc never manages it, and a lab VM reaches the baseline
+ * but is thrown away the same afternoon.
  */
 export const NODE_TONES = Object.freeze({
   // The one box with a public IP. Nothing is published on it - it is "edge"
@@ -48,11 +48,12 @@ export const NODE_TONES = Object.freeze({
     pixel: 'bg-dockblue/60'
   }),
 
-  // An immutable appliance OS. drydocc can reach it, probe it and journal it,
-  // but the baseline cannot be established on it - and it says so out loud.
-  appliance: Object.freeze({
+  // A box on the tailnet that drydocc does not manage (e.g. an immutable OS
+  // without systemd or rootless podman). The managed boxes talk to it; it
+  // stays outside the baseline - and the page says so out loud.
+  peer: Object.freeze({
     managed: false,
-    label: 'Baseline-exempt appliance',
+    label: 'Not managed · tailnet peer',
     badge: 'bg-hardhat/15 text-ink border border-dashed border-hardhat/70',
     card: 'relative overflow-hidden bg-panel/90 border border-dashed border-hardhat/50',
     pixel: 'bg-hardhat'
@@ -69,7 +70,7 @@ export const NODE_TONES = Object.freeze({
   })
 });
 
-/** An unlabelled node is a managed node, never an appliance - fail safe. */
+/** An unlabelled node is a managed node, never an unmanaged peer - fail safe. */
 export const DEFAULT_TONE = 'managed';
 
 function resolveTone(tone) {

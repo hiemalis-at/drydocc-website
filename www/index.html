@@ -10,7 +10,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>drydocc - Infrastructure as Markdown for AI coding agents</title>
-  <meta name="description" content="Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up and rebuilds each box.">
+  <meta name="description" content="Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up, upgrades and rebuilds each box.">
   <link rel="canonical" href="https://drydo.cc/">
   <meta name="robots" content="index, follow">
 
@@ -20,7 +20,7 @@
   <meta property="og:site_name" content="drydocc">
   <meta property="og:url" content="https://drydo.cc/">
   <meta property="og:title" content="drydocc - Infrastructure as Markdown for AI coding agents">
-  <meta property="og:description" content="Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up and rebuilds each box.">
+  <meta property="og:description" content="Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up, upgrades and rebuilds each box.">
   <meta property="og:locale" content="en_US">
   <meta property="og:image" content="https://drydo.cc/img/og-drydocc.jpg">
   <meta property="og:image:secure_url" content="https://drydo.cc/img/og-drydocc.jpg">
@@ -30,7 +30,7 @@
   <meta property="og:image:alt" content="drydocc logo: Doccap, the drydocc captain, beside a container under a dock crane">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="drydocc - Infrastructure as Markdown for AI coding agents">
-  <meta name="twitter:description" content="Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up and rebuilds each box.">
+  <meta name="twitter:description" content="Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up, upgrades and rebuilds each box.">
   <meta name="twitter:image" content="https://drydo.cc/img/og-drydocc.jpg">
   <meta name="twitter:image:alt" content="drydocc logo: Doccap, the drydocc captain, beside a container under a dock crane">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -46,14 +46,14 @@
         "@type": "WebSite",
         "name": "drydocc",
         "url": "https://drydo.cc/",
-        "description": "Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up and rebuilds each box.",
+        "description": "Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up, upgrades and rebuilds each box.",
         "inLanguage": "en"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "drydocc",
         "url": "https://drydo.cc/",
-        "description": "Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up and rebuilds each box.",
+        "description": "Run every server in your homelab or small office from one git repo of markdown. Your AI coding agent sets up, audits, backs up, upgrades and rebuilds each box.",
         "codeRepository": "https://github.com/hiemalis-at/drydocc",
         "license": "https://www.apache.org/licenses/LICENSE-2.0",
         "programmingLanguage": [
@@ -261,18 +261,18 @@
                   Every box you run, in one git repo of markdown.
                 </h1>
                 <p class="mt-3 md:mt-[min(1rem,calc((100svh-9rem)*0.0171))] max-w-xl text-sm sm:text-base md:text-[min(1.125rem,calc((100svh-9rem)*0.0262))] leading-relaxed text-ink-soft">
-                  <strong class="text-ink">drydocc</strong> is a git repo you fork - and the fork becomes the interface to your mixed bag of servers and devices: vServers, mini PCs, Raspberry Pis, appliances. Describe every box in <code class="font-mono text-ink">.md</code>; your agent harness does the heavy lifting.
+                  <strong class="text-ink">drydocc</strong> is a git repo you fork - and the fork becomes the interface to your mixed bag of servers and devices: vServers, mini PCs, Raspberry Pis, NAS boxes. Describe every box in markdown and YAML; your agent harness does the heavy lifting.
                 </p>
                 <div class="mt-4 md:mt-[min(1rem,calc((100svh-9rem)*0.0171))] hidden sm:flex [@media(max-height:760px)]:hidden flex-wrap items-center gap-2">
                   <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft mr-1">Drive it from</span>
                   <span class="px-2 py-1 border border-line bg-panel/70 font-mono text-xs">Claude Code</span>
                   <span class="px-2 py-1 border border-line bg-panel/70 font-mono text-xs">Mistral Vibe</span>
-                  <span class="px-2 py-1 border border-line bg-panel/70 font-mono text-xs">VS Code chat / agent extension</span>
+                  <span class="px-2 py-1 border border-line bg-panel/70 font-mono text-xs">any AGENTS.md agent</span>
                 </div>
                 <div class="mt-5 md:mt-[min(1.75rem,calc((100svh-9rem)*0.0299))] flex flex-wrap items-center gap-3">
-                  <a :href="repoHref" target="_blank" rel="noopener noreferrer"
+                  <a :href="quickstartHref" target="_blank" rel="noopener noreferrer"
                      class="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2.5 text-sm font-semibold whitespace-nowrap hover:bg-teal hover:text-paper transition-colors">
-                    Fork on GitHub
+                    Start your private fork
                     <svg class="w-3 h-3 fill-current" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="3" width="6" height="2"/><rect x="4" y="1" width="2" height="2"/><rect x="4" y="5" width="2" height="2"/><rect x="6" y="3" width="2" height="2"/></svg>
                   </a>
                   <button @click="copyCommand(quickstartPrompt)"
@@ -335,6 +335,7 @@
                       <template x-if="badge.mark === 'podman'"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="8" height="8" stroke="currentColor" stroke-width="2"/><rect x="13" y="10" width="8" height="8" stroke="currentColor" stroke-width="2"/><path d="M7 10V6h10v4" stroke="currentColor" stroke-width="2"/></svg></template>
                       <template x-if="badge.mark === 'ntfy'"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M6 16V9a6 6 0 0112 0v7" stroke="currentColor" stroke-width="2"/><rect x="4" y="16" width="16" height="4" fill="currentColor"/></svg></template>
                       <template x-if="badge.mark === 'systemd'"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M7 5H3v14h4" stroke="currentColor" stroke-width="2"/><path d="M17 5h4v14h-4" stroke="currentColor" stroke-width="2"/><rect x="7" y="10" width="4" height="4" fill="currentColor"/><circle cx="15" cy="12" r="2.5" class="fill-current"/></svg></template>
+                      <template x-if="badge.mark === 'python'"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M16 9V4H8v5H4v7h4" stroke="currentColor" stroke-width="2"/><path d="M8 15v5h8v-5h4V8h-4" stroke="currentColor" stroke-width="2"/><rect x="10" y="6" width="2" height="2" fill="currentColor"/><rect x="12" y="16" width="2" height="2" fill="currentColor"/></svg></template>
                       <template x-if="badge.mark === 'keepassxc'"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="2"/><rect x="11" y="14" width="2" height="4" fill="currentColor"/></svg></template>
                       <template x-if="badge.mark === 'rsync'"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M4 9h13l-3-3" stroke="currentColor" stroke-width="2"/><path d="M20 15H7l3 3" stroke="currentColor" stroke-width="2"/></svg></template>
                       <template x-if="badge.mark === 'qemu'"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="12" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="4" height="4" fill="currentColor"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.5"/></svg></template>
@@ -382,7 +383,7 @@
          travels), so the spacer would only be an empty gap there. -->
     <div id="harbor-spacer" aria-hidden="true" class="hidden md:block h-[80vh]"></div>
 
-    <!-- THE STORY - one example setup of five boxes, six acts, the lab -->
+    <!-- THE STORY - one example setup of five boxes, eight acts, the lab -->
     <main id="story" class="max-w-6xl mx-auto px-4 py-20 md:py-28 flex flex-col gap-24 md:gap-32">
 
       <!-- Intro beat + the example's cast, Doccap and his callout centered below -->
@@ -397,7 +398,7 @@
           <div class="p-6 md:p-8">
             <h2 class="font-display font-bold text-3xl md:text-5xl tracking-tight leading-[1.05]">Five boxes that grew over the years, not by design</h2>
             <p class="mt-5 text-lg leading-relaxed text-ink-soft">
-              This walkthrough follows one example setup - the kind most homelabs and small offices really are: a rented vServer, a legacy desktop under the desk, two Raspberry Pi 3s that have run untouched for years (one of them still 32-bit), and a Pi 4 on Home Assistant OS, where you can't install anything at all.
+              This walkthrough follows one example setup - the kind most homelabs and small offices really are: a rented vServer, a legacy desktop under the desk, two Raspberry Pi 3s that have run untouched for years (one of them still 32-bit), and a Pi 4 on Home Assistant OS, which drydocc leaves alone - it just shares the tailnet.
             </p>
             <p class="mt-4 text-lg leading-relaxed text-ink-soft">
               <strong class="text-ink">Tailscale is the way in.</strong> No reverse proxy, no port forwarding, no public certificate. The one box with a public IP exposes key-only SSH on a non-standard port - and nothing else.
@@ -452,14 +453,14 @@
         </div>
       </section>
 
-      <!-- SIX ACTS - alternating story beats on a dashed spine, each one a
+      <!-- EIGHT ACTS - alternating story beats on a dashed spine, each one a
            crate (narrative, markdown glimpse, typed command, outcome) with
            Doccap narrating beside it. -->
       <section id="story-acts" class="relative">
         <div class="bg-paper/80 backdrop-blur-sm border border-line p-6 md:p-8">
-          <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-teal">Six acts</p>
-          <h2 class="mt-3 font-display font-bold text-3xl md:text-5xl tracking-tight leading-[1.05]">From a bare box to a full rebuild - by writing markdown</h2>
-          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">Each act runs one skill: a markdown recipe your agent follows, backed by Python and shell scripts. Copy the command into your agent - every run leaves a journal entry in your repo.</p>
+          <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-teal">Eight acts</p>
+          <h2 class="mt-3 font-display font-bold text-3xl md:text-5xl tracking-tight leading-[1.05]">From a bare box to its next OS release - by writing markdown</h2>
+          <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-soft">Each act runs one skill: a markdown recipe your agent follows, backed by Python and shell scripts. Copy the command into your agent - every change leaves a journal entry in your repo, even a failed one.</p>
         </div>
 
         <div class="relative mt-14 md:mt-20">
@@ -498,7 +499,7 @@
                     <figure class="mt-5 border border-line bg-paper/70">
                       <figcaption class="flex items-center gap-2 border-b border-line px-3 py-1.5 font-mono text-[11px] text-ink-soft">
                         <svg class="h-3 w-3 fill-teal" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="4" height="1"/><rect x="1" y="0" width="1" height="8"/><rect x="1" y="7" width="6" height="1"/><rect x="6" y="2" width="1" height="6"/><rect x="5" y="1" width="1" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="3" y="5" width="2" height="1"/></svg>
-                        <span x-text="act.excerpt.file"></span>
+                        <span class="min-w-0 break-all" x-text="act.excerpt.file"></span>
                       </figcaption>
                       <pre class="overflow-x-auto px-3 py-2.5 font-mono text-[13px] leading-6"><template x-for="line in act.excerptLines" :key="line.key"><code class="block whitespace-pre" :class="line.isHeading ? 'text-teal font-semibold' : 'text-ink'" x-text="line.text"></code></template></pre>
                     </figure>
@@ -582,7 +583,7 @@
                   </li>
                   <li class="flex items-start gap-2">
                     <span class="mt-2 h-2 w-2 shrink-0 bg-dockblue" aria-hidden="true"></span>
-                    <span><strong class="text-ink">Prototypes</strong> - <code class="font-mono text-[13px] text-ink">/lab up</code>: build a node with your agent, keep good states as restore points, and roll back mistakes. Then extract a runbook; the lab replays it on a fresh VM, and only a verified runbook is promoted into your fork.</span>
+                    <span><strong class="text-ink">Prototypes</strong> - <code class="font-mono text-[13px] text-ink">/lab up</code>: build a node with your agent, keep good states as restore points, and roll back mistakes. Then extract a runbook; the lab replays it on a fresh VM, and only a verified runbook is promoted - onto a branch of your fork, for you to review and merge.</span>
                   </li>
                 </ul>
               </div>
@@ -592,7 +593,7 @@
                 <figure class="border border-line bg-paper/70">
                   <figcaption class="flex items-center gap-2 border-b border-line px-3 py-1.5 font-mono text-[11px] text-ink-soft">
                     <svg class="h-3 w-3 fill-teal" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="4" height="1"/><rect x="1" y="0" width="1" height="8"/><rect x="1" y="7" width="6" height="1"/><rect x="6" y="2" width="1" height="6"/><rect x="5" y="1" width="1" height="1"/><rect x="3" y="3" width="2" height="1"/><rect x="3" y="5" width="2" height="1"/></svg>
-                    <span x-text="lab.excerpt.file"></span>
+                    <span class="min-w-0 break-all" x-text="lab.excerpt.file"></span>
                   </figcaption>
                   <pre class="overflow-x-auto px-3 py-2.5 font-mono text-[13px] leading-6"><template x-for="line in lab.excerptLines" :key="line.key"><code class="block whitespace-pre text-ink" x-text="line.text"></code></template></pre>
                 </figure>
@@ -663,8 +664,8 @@
                     <div :class="cell.lit ? 'bg-dockblue' : ''" :data-pixel-spin="cell.spin"></div>
                   </template>
                 </div>
-                <h3 class="font-display font-bold text-base">21 agent skills</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-soft">/bootstrap-node, /create-use-case, /rebuild-node and friends: markdown recipes backed by Python and shell scripts.</p>
+                <h3 class="font-display font-bold text-base">23 agent skills</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft"><span class="whitespace-nowrap">/bootstrap-node</span>, <span class="whitespace-nowrap">/create-use-case</span>, <span class="whitespace-nowrap">/rebuild-node</span>, <span class="whitespace-nowrap">/upgrade-node</span> and friends: markdown recipes, with optional agent tools your agent calls over MCP or drydo.py.</p>
               </div>
               <div class="relative overflow-hidden bg-panel/80 border border-line p-4 pt-9">
                 <div aria-hidden="true" x-data="{ edge: pixelEdge('feature:agents') }" class="pointer-events-none grid" :class="[edge.placementClass, edge.gridClass]">
@@ -673,7 +674,7 @@
                   </template>
                 </div>
                 <h3 class="font-display font-bold text-base">AGENTS.md</h3>
-                <p class="mt-2 text-sm leading-relaxed text-ink-soft">The invariants every agent keeps: node scoping, an append-only journal, secrets that never touch git.</p>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft">The invariants every agent keeps: node scoping, an append-only journal (only <span class="whitespace-nowrap">/compact-journal</span> may shorten it, originals kept in git), secrets that never touch git.</p>
               </div>
             </div>
 
@@ -725,6 +726,7 @@
                        x-text="channel.name"></a>
                   </template>
                 </p>
+                <p class="mt-1 text-xs text-ink-soft">Run outside a fork, they point you to the quickstart.</p>
               </div>
               <div class="relative overflow-hidden bg-panel/80 border border-line p-4 pb-9">
                 <div aria-hidden="true" x-data="{ edge: pixelEdge('door:works-in') }" class="pointer-events-none grid" :class="[edge.placementClass, edge.gridClass]">
@@ -733,7 +735,7 @@
                   </template>
                 </div>
                 <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-teal">Works in</p>
-                <p class="mt-2 text-sm leading-relaxed text-ink-soft">Claude Code · Mistral Vibe · VS Code chat or agent extension · any agent that reads <code class="font-mono text-ink">AGENTS.md</code></p>
+                <p class="mt-2 text-sm leading-relaxed text-ink-soft">Claude Code · Mistral Vibe (tested) · any agent that reads AGENTS.md and loads Agent Skills</p>
               </div>
             </div>
             <!-- /INSTALL DOORS -->
@@ -777,6 +779,7 @@
         <a href="https://github.com/hiemalis-at/drydocc/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer" class="text-ink-soft hover:text-teal">AGENTS.md</a>
         <a href="https://github.com/hiemalis-at/drydocc/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer" class="text-ink-soft hover:text-teal">architecture.md</a>
         <a href="https://github.com/hiemalis-at/drydocc/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer" class="text-ink-soft hover:text-teal">CHANGELOG.md</a>
+        <a href="https://github.com/hiemalis-at/drydocc/releases" target="_blank" rel="noopener noreferrer" class="text-ink-soft hover:text-teal">Releases</a>
         <a href="https://github.com/hiemalis-at/drydocc/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" class="text-ink-soft hover:text-teal">Apache-2.0</a>
         <a href="impressum.html" class="text-ink-soft hover:text-teal">Impressum</a>
         <a href="privacy.html" class="text-ink-soft hover:text-teal">Privacy</a>

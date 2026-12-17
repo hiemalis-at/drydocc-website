@@ -15,7 +15,7 @@ const ALLOWED_ANIMATIONS = Object.freeze(['fade-rise', 'slide-left', 'scale-y-sc
 
 export class ScrollRevealViewModel {
   /**
-   * @param {Array<{id: string}>} storyActs - the six acts and the lab beat; each
+   * @param {Array<{id: string}>} storyActs - the eight acts and the lab beat; each
    *   act beat pixels in as it enters the viewport.
    */
   constructor(storyActs = []) {

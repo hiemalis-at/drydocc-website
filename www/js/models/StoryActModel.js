@@ -9,7 +9,7 @@ const EDGE_PIXEL_CLASSES = Object.freeze({
 });
 
 /**
- * StoryActModel - one act of the six-act dock walkthrough (and the lab
+ * StoryActModel - one act of the eight-act dock walkthrough (and the lab
  * beat, told the same way after it).
  *
  * An act is one story beat: a short narrative, a glimpse of the markdown it

@@ -116,7 +116,7 @@ const ACT_EDGE = Object.freeze({ orientation: 'left', length: 200, depth: 4, pix
 // width (72rem = 230 pixels of 5px).
 const LAB_EDGE = Object.freeze({ orientation: 'top', length: 232, depth: 4, pixel: 5 });
 // Each act crate's edge colour, in act order: neighbours always differ.
-const ACT_EDGE_TONES = Object.freeze(['teal', 'dockblue', 'hardhat', 'teal', 'dockblue', 'hardhat']);
+const ACT_EDGE_TONES = Object.freeze(['teal', 'dockblue', 'hardhat', 'teal', 'dockblue', 'hardhat', 'teal', 'dockblue']);
 
 /**
  * The paste-able agent quickstart door from the drydocc README. Displayed
@@ -325,6 +325,9 @@ export class IoCContainer {
 
         // The repo to fork, found through the badges' HATEOAS links.
         repoHref: viewModel.getBadgeLink('github').href,
+        // Where a private fork starts: the README's quickstart. GitHub's own
+        // Fork button would make a public fork, so the hero never offers it.
+        quickstartHref: `${viewModel.getBadgeLink('github').href}#quickstart`,
 
         // The hero's pixel wipe: one layer per tone, scroll-driven masks.
         heroLayers: hero.layers,
@@ -448,7 +451,8 @@ export class IoCContainer {
       new StackBadgeModel({ id: 'github', name: 'GitHub', href: 'https://github.com/hiemalis-at/drydocc', mark: 'github', tone: 'dockblue', purpose: 'hosts your private fork' }),
       new StackBadgeModel({ id: 'systemd', name: 'systemd', href: 'https://systemd.io', mark: 'systemd', tone: 'teal', purpose: 'runs every service' }),
       new StackBadgeModel({ id: 'podman', name: 'Podman', href: 'https://podman.io', mark: 'podman', tone: 'dockblue', purpose: 'rootless containers' }),
-      new StackBadgeModel({ id: 'tailscale', name: 'Tailscale', href: 'https://tailscale.com', mark: 'tailscale', tone: 'teal', purpose: 'the only way in' }),
+      new StackBadgeModel({ id: 'python', name: 'Python 3', href: 'https://www.python.org', mark: 'python', tone: 'hardhat', purpose: 'node scripts, agent tools' }),
+      new StackBadgeModel({ id: 'tailscale', name: 'Tailscale', href: 'https://tailscale.com', mark: 'tailscale', tone: 'teal', purpose: 'the main way in' }),
       new StackBadgeModel({ id: 'keepassxc', name: 'KeePassXC', href: 'https://keepassxc.org', mark: 'keepassxc', tone: 'hardhat', purpose: 'secrets, kept out of git', optional: true }),
       new StackBadgeModel({ id: 'ntfy', name: 'ntfy', href: 'https://ntfy.sh', mark: 'ntfy', tone: 'teal', purpose: 'push alerts', optional: true }),
       new StackBadgeModel({ id: 'rsync', name: 'rsync / S3', href: 'https://rsync.samba.org', mark: 'rsync', tone: 'dockblue', purpose: 'backup target', optional: true }),
@@ -485,14 +489,14 @@ export class IoCContainer {
       yell('hero-tux', {
         frameOffset: 0,
         corner: 'tr',
-        line: "Ahoy, I'm Doccap - the drydocc captain, and the user your containers run as. No root required. Paste the prompt into your agent and we'll set up your private fork together."
+        line: "Ahoy, I'm Doccap - the drydocc captain, and the user your containers run as. Rootless, every one. Paste the prompt into your agent and we'll set up your private fork together."
       }),
       think('dock-tux', {
         frameOffset: 2,
         corner: 'bl',
         // Stands below the band, inside the pinned harbor.
         pinnedContainer: '#harbor',
-        line: "That's the whole parts list. Podman runs your containers rootless under systemd - no daemon you didn't ask for. Tailscale is the only way in, and your fork keeps the plans."
+        line: "That's the whole parts list. Podman runs your containers rootless under systemd - no daemon you didn't ask for. Tailscale is the main way in, key-only SSH on a fallback port is the spare key, and your fork keeps the plans."
       }),
       think('story-tux', {
         frameOffset: 4,
@@ -507,7 +511,7 @@ export class IoCContainer {
       think('act-2-tux', {
         frameOffset: 3,
         corner: 'tl',
-        line: 'Tell me what you want in plain words. I write the use-case, render rootless quadlets and commit the declaration with its journal entry. Pinned image tags only - :latest is for the brave.'
+        line: 'Tell me what you want in plain words. I write the use-case, render rootless quadlets and commit the declaration with its journal entry. Pinned tags, or a Containerfile with digest-pinned FROMs - :latest is for the brave.'
       }),
       think('act-3-tux', {
         frameOffset: 5,
@@ -517,17 +521,27 @@ export class IoCContainer {
       think('act-4-tux', {
         frameOffset: 1,
         corner: 'bl',
-        line: "Hand-edited a config at 2 a.m.? Been there. I compare the markdown with the live box and tell you which one changed - the box or the repo. Read-only; I don't touch a thing."
+        line: "Hand-edited a config at 2 a.m.? Been there. I compare the markdown with the live box and tell you which one changed - the box or the repo. Read-only on the box; I only write down what I find."
       }),
       yell('act-5-tux', {
         frameOffset: 6,
         corner: 'br',
-        line: 'RAID is not a backup - and neither is one you never restored. Every night I copy the volumes to the NAS, then restore a test copy to prove it works.'
+        line: 'RAID is not a backup - and neither is one you never restored. Every night I copy the volumes to the NAS - and before I trust it, I restore a test copy to prove it works.'
       }),
       yell('act-6-tux', {
         frameOffset: 3,
         corner: 'tl',
         line: "Have you tried turning it off and on again? ...Okay, it's really dead. Fresh install, one command: I rebuild it from your markdown and restore the data from the NAS."
+      }),
+      think('act-7-tux', {
+        frameOffset: 2,
+        corner: 'tr',
+        line: "New OS release? I check the backups first and stage it without a single prompt - then I wait. I never reboot a box you didn't tell me to."
+      }),
+      think('act-8-tux', {
+        frameOffset: 4,
+        corner: 'bl',
+        line: 'Logbooks grow barnacles. I scrape the long entries short and keep every original in git - the one rewrite the journal allows.'
       }),
       think('lab-tux', {
         frameOffset: 6,
@@ -538,7 +552,7 @@ export class IoCContainer {
   }
 
   /**
-   * The six-act walkthrough across the example setup: one story beat per
+   * The eight-act walkthrough across the example setup: one story beat per
    * act (narrative, markdown glimpse, the skill's command, outcome), each
    * linking to its skill doc in the repo (HATEOAS - the view never
    * hardcodes URLs).
@@ -553,15 +567,15 @@ export class IoCContainer {
         actNumber: 'ACT 1',
         title: 'Get the boxes in',
         subtitle: 'A bare rented vServer becomes a hardened tailnet member',
-        narrative: 'It starts with the one box that has a public IP. You write a short node profile - what it is, where it lives, what it may expose - and hand your agent one command. SSH is locked to keys on a non-standard port, fail2ban stands guard, and the box joins the tailnet and clones your fork.',
+        narrative: 'It starts with the one box that has a public IP. You name it, describe it in a few words and hand your agent one command - it writes the node profile from what it finds. SSH is locked to keys on a non-standard port, fail2ban stands guard, the kernel and file integrity are locked down, and the box joins the tailnet and clones your fork.',
         excerpt: {
-          file: 'nodes/matrix-vps.md',
+          file: 'nodes/matrix-vps/node.yaml',
           lines: [
-            '# matrix-vps',
-            '- hardware: rented vServer · 4 vCPU / 8 GB',
-            '- arch: x86_64 · surface: on_node',
-            '- public: key-only SSH on a non-standard port',
-            '- tailnet: 100.64.0.10'
+            'name: matrix-vps',
+            'arch: x86_64',
+            'ssh_fallback_port: 42022   # key-only',
+            'tailscale_hostname: matrix-vps',
+            'hardening: { ssh_password_auth: disabled, fail2ban: enabled }'
           ]
         },
         command: '/bootstrap-node matrix-vps',
@@ -577,18 +591,18 @@ export class IoCContainer {
         actNumber: 'ACT 2',
         title: 'Declare what it runs',
         subtitle: 'A plain-words wish becomes a use-case file and rootless containers',
-        narrative: 'Under the desk sits a legacy desktop with room to spare. You tell your agent you want Nextcloud with Postgres, data on the NAS. It writes the use-case markdown, renders it into rootless podman quadlets and commits the declaration together with a journal entry.',
+        narrative: 'Under the desk sits a legacy desktop with room to spare. You tell your agent you want Nextcloud with Postgres. It writes the use-case markdown, renders it into rootless podman quadlets and commits the declaration together with a journal entry.',
         excerpt: {
-          file: 'use-cases/nextcloud.md',
+          file: 'nodes/nc-desktop/use-cases/nextcloud.md',
           lines: [
-            '# nextcloud',
-            '- node: nc-desktop',
-            '- containers: nextcloud, postgres (rootless)',
-            '- data: nas-jbod over NFS',
-            '- reach: tailnet only, no published ports'
+            'name: nextcloud',
+            'status: active',
+            'containers: [nextcloud, postgres]   # rootless',
+            'volumes: [nextcloud-data, pg-data]',
+            'ports: []   # tailnet only'
           ]
         },
-        command: '/create-use-case nc-desktop nextcloud "Nextcloud with Postgres, data on nas-jbod"',
+        command: '/create-use-case nc-desktop nextcloud "Nextcloud with Postgres"',
         outcome: '2 quadlets rendered · services up · declaration and journal committed',
         nodeSlug: 'nc-desktop',
         nodeTone: 'managed',
@@ -601,18 +615,19 @@ export class IoCContainer {
         actNumber: 'ACT 3',
         title: 'Adopt what already works',
         subtitle: 'An old Pi file server joins without being wiped',
-        narrative: "Not every box gets a fresh start. The Raspberry Pi 3 with the disk enclosure has served the household's files for years. Onboarding adopts it as it is: the agent takes stock of what runs there, writes the NFS and Samba services down as use-cases, and lets you approve each hardening step one by one. Nothing gets reinstalled.",
+        narrative: "Not every box gets a fresh start. The Raspberry Pi 3 with the disk enclosure has served the household's files for years. Onboarding adopts it as it is: the agent takes stock of what runs there, writes the NFS and Samba services down as use-case docs, captured as they run, and lets you approve each hardening step one by one. Nothing gets reinstalled.",
         excerpt: {
-          file: 'use-cases/fileserver.md',
+          file: 'nodes/nas-jbod/use-cases/nfs-server.md',
           lines: [
-            '# fileserver (host-native)',
-            '- node: nas-jbod · surface: on_client',
-            '- serves: NFS, SMB',
-            '- consumers: nc-desktop, kodi-pi'
+            'name: nfs-server',
+            'status: planned   # captured as it runs',
+            'containers: []   # host-native',
+            'ports: ["2049/tcp"]',
+            '## Migration'
           ]
         },
         command: '/onboard-node nas-jbod',
-        outcome: '2 running services declared · hardening approved item by item · nothing reinstalled',
+        outcome: '2 running services captured · hardening approved item by item · nothing reinstalled',
         nodeSlug: 'nas-jbod',
         nodeTone: 'client',
         edgeTone: ACT_EDGE_TONES[2],
@@ -624,9 +639,9 @@ export class IoCContainer {
         actNumber: 'ACT 4',
         title: 'Catch the drift',
         subtitle: 'A read-only check: does the box still match the markdown?',
-        narrative: 'Months later, someone edits homeserver.yaml straight on the box (it was you, at 2 a.m.). The audit compares the markdown in your repo with what the box really runs. If the box changed, you write the change down or roll it back; if the markdown changed, you apply it. It also flags settings a rebuild would silently lose - and it never changes anything itself.',
+        narrative: 'Months later, someone edits homeserver.yaml straight on the box (it was you, at 2 a.m.). The audit compares the markdown in your repo with what the box really runs. If the box changed, you write the change down or roll it back; if the markdown changed, you apply it. It also flags settings a rebuild would silently lose - and it never changes the box itself.',
         excerpt: {
-          file: 'journal/audit-synapse.md',
+          file: 'nodes/matrix-vps/journal/2026-11-03-0214-audit-use-case-synapse.md',
           lines: [
             '# audit synapse',
             '- declared: synapse, element (pinned images)',
@@ -648,15 +663,15 @@ export class IoCContainer {
         actNumber: 'ACT 5',
         title: 'Back up - and prove it',
         subtitle: 'Nightly copies to the NAS, test restores that leave live data alone',
-        narrative: 'The Nextcloud data sits on one desktop, one dead disk away from gone. The agent proposes a backup plan for its volumes and turns it on: every night a snapshot goes to the NAS. To know a backup actually works, run a test restore - into scratch space, while the live data stays where it is. When a nightly run fails, ntfy pings your phone.',
+        narrative: 'The Nextcloud data sits on one desktop, one dead disk away from gone. The agent proposes a backup plan for its volumes, proves it with a test restore - into scratch space, while the live data stays where it is - and only then turns it on: every night a snapshot goes to the NAS. When a nightly run fails or never runs, ntfy pings your phone - and keeps at it while the backup stays unproven.',
         excerpt: {
-          file: 'use-cases/nextcloud.md',
+          file: 'nodes/nc-desktop/use-cases/nextcloud.backup.yaml',
           lines: [
-            '## backup',
-            '- volumes: nextcloud-data, pg-data',
-            '- target: nas-jbod:/backup/nextcloud',
-            '- schedule: nightly · keep 14',
-            '- alerts: ntfy'
+            'target: nas-jbod',
+            'schedule: "03:30"   # nightly',
+            'retention: { keep: 14 }',
+            'consistency: stop',
+            'volumes: [nextcloud-data, pg-data]'
           ]
         },
         command: '/backup-use-case nc-desktop nextcloud',
@@ -672,13 +687,13 @@ export class IoCContainer {
         actNumber: 'ACT 6',
         title: 'Bring a dead box back',
         subtitle: 'A failed node returns from its markdown and its last backup',
-        narrative: "Eventually the legacy desktop's disk gives out. Put a fresh Linux install on replacement hardware and run one command. The agent rebuilds the box from its node profile and use-cases in your repo, brings every service back in order, and restores the data from the last backup on the NAS. Nervous? Rehearse it in the lab first.",
+        narrative: "Eventually the legacy desktop's disk gives out. Put a fresh Linux install on replacement hardware and run one command. The agent rebuilds the box from its node profile and use-cases in your repo, brings every service back in order, restores the data from the last backup on the NAS, and switches its backups and alerts back on. Nervous? Rehearse it in the lab first.",
         excerpt: {
-          file: 'journal/rebuild-nc-desktop.md',
+          file: 'nodes/nc-desktop/journal/2027-02-14-0930-rebuild-node.md',
           lines: [
             '# rebuild nc-desktop',
             '- hardware: replacement desktop, fresh install',
-            '- from: nodes/nc-desktop.md + 1 use-case',
+            '- from: nodes/nc-desktop/node.yaml + 1 use-case',
             '- restored: last snapshot from nas-jbod',
             '- result: services back up, audit clean'
           ]
@@ -690,6 +705,55 @@ export class IoCContainer {
         edgeTone: ACT_EDGE_TONES[5],
         pose: pose('act-6-tux'),
         links: { docs: docs('rebuild-node') }
+      }),
+      new StoryActModel({
+        id: 'act-7-upgrade',
+        actNumber: 'ACT 7',
+        title: 'Move up a release',
+        subtitle: 'An in-place OS upgrade that waits for your yes before it reboots',
+        narrative: "Two years on, the vServer's OS release nears its end of life. The upgrade refuses until the box is ready - updates applied, no reboot pending, every use-case's data backed up and proven restorable, room on disk. Then it stages the new release without prompts, journals where it stands, and reboots only on a separate, explicit confirmation. Back up, it checks the new release, every use-case and the file-integrity database. Want a look first? Add --report-only.",
+        excerpt: {
+          file: 'nodes/matrix-vps/journal/2028-06-12-0941-upgrade-verified.md',
+          lines: [
+            '# upgrade-node matrix-vps',
+            '- ready: updates applied, backups proven',
+            '- reboot: on your explicit OK',
+            '- distro_version: "12" -> "13"',
+            '- use-cases: 1/1 active (synapse)',
+            '- integrity database: re-initialised'
+          ]
+        },
+        command: '/upgrade-node matrix-vps',
+        outcome: 'upgraded in place · rebooted on your OK · synapse back up · node profile updated',
+        nodeSlug: 'matrix-vps',
+        nodeTone: 'edge',
+        edgeTone: ACT_EDGE_TONES[6],
+        pose: pose('act-7-tux'),
+        links: { docs: docs('upgrade-node') }
+      }),
+      new StoryActModel({
+        id: 'act-8-compact',
+        actNumber: 'ACT 8',
+        title: 'Tidy the logbook',
+        subtitle: 'Long journal entries get shorter - and nothing gets lost',
+        narrative: "After a rebuild and a year of fixes, nc-desktop's journal reads like a novel. Compaction works in your repo only and never touches the box. It audits the entries for contradictions and outdated statements, then shortens the long bodies in place: frontmatter stays byte for byte, every original stays in git history, and the journal answers its questions exactly as before. Open items are reported for a later audit, never acted on.",
+        excerpt: {
+          file: 'nodes/nc-desktop/journal/2028-09-03-1120-compact-journal.md',
+          lines: [
+            '# compact-journal nc-desktop',
+            '- scope: repo only, no SSH',
+            '- compacted: 9 entries over 40 lines',
+            '- frontmatter: verbatim + compacted: date',
+            '- unsettled: 1 item, left for an audit'
+          ]
+        },
+        command: '/compact-journal nc-desktop',
+        outcome: '9 entries compacted · originals in git history · journal queries unchanged',
+        nodeSlug: 'nc-desktop',
+        nodeTone: 'managed',
+        edgeTone: ACT_EDGE_TONES[7],
+        pose: pose('act-8-tux'),
+        links: { docs: docs('compact-journal') }
       })
     ];
   }
@@ -705,7 +769,7 @@ export class IoCContainer {
       actNumber: 'THE LAB',
       title: 'Break things on your laptop, not on your boxes',
       subtitle: 'Throwaway QEMU VMs for testing and prototyping - aarch64 included, on an x86 laptop',
-      narrative: 'The lab runs drydocc against throwaway QEMU/KVM virtual machines on your laptop - never against your fork, your tailnet or your vault. It emulates an aarch64 board on x86, so a Pi build is tried out before you flash a single SD card.',
+      narrative: 'The lab runs drydocc against throwaway QEMU/KVM virtual machines on your laptop - never against your fork or your vault, and off your tailnet unless a scenario asks for a fenced-off ephemeral join. It emulates an aarch64 board on x86, so a Pi build is tried out before you flash a single SD card.',
       excerpt: {
         file: 'lab/scenarios/whoami.yaml',
         lines: [
@@ -733,8 +797,8 @@ export class IoCContainer {
   /**
    * The five boxes of the worked example. Deliberately unlike each other:
    * an x86_64 vServer and a legacy desktop, two 1GB Raspberry Pi 3s (one of
-   * them 32-bit), and one immutable appliance. The manifest row shows the
-   * cast; the six acts tell their story.
+   * them 32-bit), and one box drydocc leaves alone. The manifest row shows the
+   * cast; the eight acts tell their story.
    */
   buildFleetNodeCollection() {
     return [
@@ -793,10 +857,10 @@ export class IoCContainer {
         arch: 'aarch64',
         role: 'Home Assistant on HASS OS · Zigbee coordinator',
         tailnetIp: '100.64.0.20',
-        tone: 'appliance',
-        surface: 'ssh-only',
+        tone: 'peer',
+        surface: 'none',
         consumes: ['matrix-vps'],
-        note: 'An immutable appliance OS: no package manager, no doccap user, no rootless podman. drydocc reaches it, reads it and journals it - and never pretends it is at baseline.'
+        note: 'Home Assistant OS is immutable: no package manager, no doccap user, no rootless podman. drydocc leaves it alone - it just shares the tailnet and sends its alerts through the homeserver on matrix-vps.'
       })
     ];
   }
